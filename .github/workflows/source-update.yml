@@ -50,8 +50,8 @@ jobs:
             for dir in "${packer_path}"/*/; do
 
               package_dirs="${dir%/}"
-              package_name="$(basename "${pkg_dir}")"
-              package_file="${pkg_dir}/PKGBUILD"
+              package_name="$(basename "${package_dirs}")"
+              package_file="${package_dirs}/PKGBUILD"
 
               echo "Processing: ${package_name} (${package_dirs})"
 
