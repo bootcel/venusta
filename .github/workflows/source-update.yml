@@ -81,10 +81,12 @@ jobs:
               echo "source version : $source_vers" 
               echo "remote version : $remote_vers"
 
-              if [[ "$(printf '%s\n%s\n' "$source_vers" "$remote_vers" | sort -V | tail -n1)" == "$remote_vers" ]]; then
-                echo "Package status : $source_vers -> $remote_vers"
+              if [[ "$src_ver" == "$rem_ver" ]]; then
+                echo "package status : Up to date"
+              elif [[ "$(printf '%s\n%s\n' "$source_vers" "$remote_vers" | sort -V | tail -n1)" == "$remote_vers" ]]; then
+                echo "package status : $source_vers -> $remote_vers"
               else
-                echo "Package status : Up to date"
+                echo "package status : Up to date"
               fi
        
               echo "---------------------------------------------------------------------"
