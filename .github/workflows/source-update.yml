@@ -17,6 +17,8 @@ permissions:
 jobs:
   pacage-version-checking:
     runs-on: ubuntu-latest
+    env:
+     name: "karim" 
     steps:
         - name: 1. Checkout Repository Source
           uses: actions/checkout@v5
@@ -24,11 +26,12 @@ jobs:
         - name: 2. Checkout Repository Kernel
           run: |
             set -euo pipefail
-            kernel_path="${GITHUB_WORKSPACE}/"kernel
+            kernel_path: "${GITHUB_WORKSPACE/kernels}"
             tree "${kernel_path}"
+
 
         - name: 3. Checkout Repository Packer
           run: |
             set -euo pipefail
-            packed_path: "${GITHUB_WORKSPACE}/"packed
-            tree "${packed_path}"
+             packed_path: "${GITHUB_WORKSPACE/packers}"
+            pool="${packed_path}"
