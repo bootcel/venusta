@@ -63,7 +63,7 @@ jobs:
               source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
               remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
 
-              echo $source_vers
-              echo $remote_repo
+              echo "source version : $source_vers" 
+              echo "source version : $remote_repo" 
             done
            
