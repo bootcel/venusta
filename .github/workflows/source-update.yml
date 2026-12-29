@@ -1,0 +1,27 @@
+name: source-update
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs at 00:00 UTC every day
+    - cron: '33 * * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  update-checking:
+    runs-on: ubuntu-latest
+    steps:
+        - name: 1. Checkout Repository Source
+          uses: actions/checkout@v5
+
+        - name: 2. Checkout Repository Kernel
+          run: |
+            set -euo pipefail
+            tree "${GITHUB_WORKSPACE/kernel}"
+
+        - name: 3. Checkout Repository Packer
+          run: |
+            set -euo pipefail
+            tree "${GITHUB_WORKSPACE/package}"
