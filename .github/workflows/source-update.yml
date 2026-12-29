@@ -27,11 +27,21 @@ jobs:
           run: |
             set -euo pipefail
             kernel_path="${GITHUB_WORKSPACE}/kernels"
-            ls ${GITHUB_WORKSPACE}
+
+            if [[ -d "${kernel_path}" ]];then
+              return 0
+            fi
+
+            tree ${GITHUB_WORKSPACE}
 
 
         - name: 3. Checkout Repository Packer
           run: |
             set -euo pipefail
             packed_path="${GITHUB_WORKSPACE}/packers"
-            ls -la $packed_path
+
+            if [[ -d "${packed_path}" ]];then
+              return 0
+            fi
+
+            tree $packed_path
