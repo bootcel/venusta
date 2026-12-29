@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 jobs:
-  pacage-version-checking:
+  package-version-update:
     runs-on: ubuntu-latest
     env:
      name: "karim" 
@@ -31,17 +31,39 @@ jobs:
             if [[ ! -d "${kernel_path}" ]];then
               exit 0
             fi
-
-            tree ${GITHUB_WORKSPACE}
+            tree "${kernel_path}"
 
 
         - name: 3. Checkout Repository Packer
           run: |
             set -euo pipefail
-            packed_path="${GITHUB_WORKSPACE}/packers"
+            shopt -s nullglob
 
-            if [[ ! -d "${packed_path}" ]];then
+            packer_path="${GITHUB_WORKSPACE}/packers"
+
+            if [[ ! -d "${packer_path}" ]];then
               exit 0
             fi
 
-            tree $packed_path
+            tree "${packer_path}"
+
+            for dir in "${packed_path}"/*/; do
+            
+              package_dirs="${dir%/}"
+              package_name="$(basename "${pkg_dir}")"
+              package_file="${pkg_dir}/PKGBUILD"
+
+              echo "Processing: ${package_name} (${package_dirs})"
+
+              if [[ ! -f "${package_file}" ]]; then
+                echo "Skip: PKGBUILD not found at ${package_dirs}"
+                continue
+              fi
+
+              source_vers=$( (pkgver() { :; }; source "$pkg_file"; printf '%s' "${pkgver:-}") )
+              remote_repo=$( (pkgver() { :; }; source "$pkg_file"; printf '%s' "${url:-}") )
+
+              echo $source_vers
+              echo $remote_repo
+            done
+           
