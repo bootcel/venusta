@@ -96,7 +96,8 @@ jobs:
                 continue;
               fi
 
-              echo "yuk update"
+              echo "---[1] create repo issue"
+              echo "---[2] send notification"
               echo "---------------------------------------------------------------------"
               echo ""
 
