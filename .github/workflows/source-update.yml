@@ -70,8 +70,16 @@ jobs:
               source_vers=$( (pkgver() { :; }; source "$package_file"; printf '%s' "${pkgver:-}") )
               remote_repo=$( (url() { :; }; source "$package_file"; printf '%s' "${url:-}") )
 
+              remote_tags=$(
+                git ls-remote --tags --refs --sort=-v:refname "${remote_repo}.git" \
+                | awk -F'refs/tags/' 'NR==1 {print $2}'
+              )
+               
+              remote_vers="${remote_tags#v}"
+
               echo "source version : $source_vers" 
-              echo "source version : $remote_repo" 
+              echo "remote address : $remote_repo" 
+              echo "remote version : $remote_vers"
        
               echo "---------------------------------------------------------------------"
               echo ""
