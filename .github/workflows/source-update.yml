@@ -47,8 +47,8 @@ jobs:
 
             tree "${packer_path}"
 
-            for dir in "${packed_path}"/*/; do
-            
+            for dir in "${packer_path}"/*/; do
+
               package_dirs="${dir%/}"
               package_name="$(basename "${pkg_dir}")"
               package_file="${pkg_dir}/PKGBUILD"
