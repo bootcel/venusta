@@ -45,7 +45,11 @@ jobs:
               exit 0
             fi
 
+            echo "------------------------------------------"
             tree "${packer_path}"
+            echo "------------------------------------------"
+            echo ""
+
 
             for dir in "${packer_path}"/*/; do
 
@@ -53,7 +57,10 @@ jobs:
               package_name="$(basename "${package_dirs}")"
               package_file="${package_dirs}/PKGBUILD"
 
+              echo "------------------------------------------"
               echo "Processing: ${package_name} (${package_dirs})"
+              echo "------------------------------------------"
+              echo ""
 
               if [[ ! -f "${package_file}" ]]; then
                 echo "Skip: PKGBUILD not found at ${package_dirs}"
@@ -65,5 +72,8 @@ jobs:
 
               echo "source version : $source_vers" 
               echo "source version : $remote_repo" 
+              echo ""
+              echo "------------------------------------------"
+              echo ""
             done
            
