@@ -74,12 +74,18 @@ jobs:
                 git ls-remote --tags --refs --sort=-v:refname "${remote_repo}.git" \
                 | awk -F'refs/tags/' 'NR==1 {print $2}'
               )
-               
+              
               remote_vers="${remote_tags#v}"
 
+              echo "remote address : $remote_repo"
               echo "source version : $source_vers" 
-              echo "remote address : $remote_repo" 
               echo "remote version : $remote_vers"
+
+              if [[ "$(printf '%s\n%s\n' "$source_vers" "$rem_ver" | sort -V | tail -n1)" == "$remote_vers" ]]; then
+                echo "Package status: $source_vers -> $remote_vers"
+              else
+                echo "Package status: Up to date"
+              fi
        
               echo "---------------------------------------------------------------------"
               echo ""
