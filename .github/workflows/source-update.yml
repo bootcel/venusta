@@ -27,7 +27,6 @@ jobs:
             kernel_path="${GITHUB_WORKSPACE}/kernel"
             tree "${kernel_path}"
 
-
         - name: 3. Checkout Repository Packer
           run: |
             set -euo pipefail
