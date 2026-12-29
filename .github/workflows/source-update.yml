@@ -24,11 +24,11 @@ jobs:
         - name: 2. Checkout Repository Kernel
           run: |
             set -euo pipefail
-            kernel_path="${GITHUB_WORKSPACE}/kernel"
+            kernel_path="${GITHUB_WORKSPACE}/"kernel
             tree "${kernel_path}"
 
         - name: 3. Checkout Repository Packer
           run: |
             set -euo pipefail
-            packed_path: "${GITHUB_WORKSPACE}/packed"
+            packed_path: "${GITHUB_WORKSPACE}/"packed
             tree "${packed_path}"
