@@ -95,7 +95,7 @@ jobs:
 
               if [[ $package_stat != 1 ]];then
                 continue;
-              if
+              fi
 
               echo "yuk update"
 
