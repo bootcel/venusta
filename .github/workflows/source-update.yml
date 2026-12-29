@@ -50,12 +50,12 @@ jobs:
             echo "---------------------------------------------------------------------"
             echo ""
 
-
             for dir in "${packer_path}"/*/; do
 
               package_dirs="${dir%/}"
               package_name="$(basename "${package_dirs}")"
               package_file="${package_dirs}/PKGBUILD"
+              package_stat=0
 
               echo "---------------------------------------------------------------------"
               echo "Name: ${package_name}"
@@ -85,11 +85,19 @@ jobs:
                 echo "package status : Up to date"
               elif [[ "$(printf '%s\n%s\n' "$source_vers" "$remote_vers" | sort -V | tail -n1)" == "$remote_vers" ]]; then
                 echo "package status : $source_vers -> $remote_vers"
+                package_stat=1
               else
                 echo "package status : Up to date"
               fi
        
               echo "---------------------------------------------------------------------"
               echo ""
+
+              if [[ $package_stat != 1 ]];then
+                continue;
+              if
+
+              echo "yuk update"
+
             done
            
