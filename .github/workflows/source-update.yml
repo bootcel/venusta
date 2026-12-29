@@ -27,7 +27,7 @@ jobs:
           run: |
             set -euo pipefail
             kernel_path="${GITHUB_WORKSPACE}/kernels"
-            ls -lasss $kernel_path
+            ls ${GITHUB_WORKSPACE}
 
 
         - name: 3. Checkout Repository Packer
