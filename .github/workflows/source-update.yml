@@ -13,12 +13,13 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   package-version-update:
     runs-on: ubuntu-latest
     env:
-     name: "karim" 
+     GITUB_TOKEN: ${{ github.token }}
     steps:
         - name: 1. Checkout Repository Source
           uses: actions/checkout@v5
@@ -96,8 +97,24 @@ jobs:
                 continue;
               fi
 
-              echo "---[1] create repo issue"
-              echo "---[2] send notification"
+              #issue_stat=$(gh issue list \
+              #  --repo "${GITHUB_REPOSITORY}" \
+              #  --state open \
+              #  --search "in:title \"Update ${package_name}: ${source_vers} to ${remote_vers}\"" \
+              #  --json number --jq 'length')
+
+              if [[ "${issue_stat}" -eq 0 ]]; then
+
+                echo "---[1] create repo issue"
+
+                #gh issue create \
+                #  --repo "${GITHUB_REPOSITORY}" \
+                #  --title "Update ${package_name}: ${source_vers} to ${remote_vers}" \
+                #  --body "Package ${package_name} need to update. \n from Source version: ${src_ver}\nRemote version: ${rem_ver}\n Before recompiling, please check upstream source at ${$remote_repo} with repo local config at "
+
+                 echo "---[2] send notification"
+              fi
+
               echo "---------------------------------------------------------------------"
               echo ""
 
